@@ -14,7 +14,7 @@
             --texto-negro: #111111;
             --texto-gris: #666666;
             --borde: #e0e0e0;
-            --dorado: #b89b5e; /* Un dorado más sutil para fondo blanco */
+            --dorado: #b89b5e;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { background-color: var(--bg-blanco); color: var(--texto-negro); font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
@@ -31,20 +31,65 @@
         .hero h1 { font-family: 'Cinzel', serif; font-size: 3rem; margin-bottom: 10px; }
         .hero p { color: var(--texto-gris); font-size: 1.1rem; }
 
-        /* SECCIÓN DE MARCAS (CARRUSELES) */
-        .brand-section { padding: 50px 5%; }
+        /* SECCIÓN DE MARCAS CON CARRUSEL */
+        .brand-section { padding: 50px 5%; position: relative; }
         .brand-title { font-family: 'Cinzel', serif; font-size: 1.8rem; margin-bottom: 20px; border-bottom: 2px solid var(--texto-negro); display: inline-block; padding-bottom: 5px; }
         
-        /* CARRUSEL (EFECTO ISLA DESLIZABLE) */
-        .carousel { display: flex; overflow-x: auto; gap: 20px; padding-bottom: 20px; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; }
-        .carousel::-webkit-scrollbar { display: none; } /* Ocultar barra de scroll en Chrome/Safari */
+        /* CONTENEDOR DEL CARRUSEL */
+        .carousel-wrapper { position: relative; }
         
+        /* PISTA DEL CARRUSEL (EFECTO DESLIZABLE) */
+        .carousel-track {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding-bottom: 20px;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE/Edge */
+        }
+        .carousel-track::-webkit-scrollbar { display: none; } /* Chrome/Safari */
+
         /* TARJETA DE PRODUCTO */
-        .product-card { flex: 0 0 220px; scroll-snap-align: start; background: var(--bg-blanco); border: 1px solid var(--borde); padding: 15px; text-align: center; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; }
+        .product-card {
+            flex: 0 0 220px;
+            scroll-snap-align: start;
+            background: var(--bg-blanco);
+            border: 1px solid var(--borde);
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
         .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
         .product-card img { width: 100%; height: 200px; object-fit: contain; margin-bottom: 15px; }
         .product-card h3 { font-size: 1rem; font-weight: 500; margin-bottom: 5px; }
         .product-card p { font-size: 0.9rem; color: var(--texto-gris); }
+
+        /* BOTONES DE FLECHA (ESTILO JULERIAQUE) */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--bg-blanco);
+            border: 1px solid var(--borde);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: background 0.3s, color 0.3s;
+            font-size: 18px;
+            color: var(--texto-negro);
+        }
+        .carousel-btn:hover { background: var(--texto-negro); color: var(--bg-blanco); }
+        .carousel-btn.prev { left: -20px; }
+        .carousel-btn.next { right: -20px; }
 
         /* --- MODAL (FICHA DE PRODUCTO) --- */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.95); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; overflow-y: auto; }
@@ -78,11 +123,15 @@
         .btn-buy { display: block; width: 100%; padding: 15px; background: var(--texto-negro); color: #fff; text-align: center; text-decoration: none; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-top: 30px; transition: background 0.3s; }
         .btn-buy:hover { background: var(--dorado); }
 
+        /* RESPONSIVE */
         @media (max-width: 768px) {
             .modal-content { flex-direction: column; padding: 20px; gap: 20px; }
-            .carousel { gap: 10px; }
+            .carousel-track { gap: 10px; }
             .product-card { flex: 0 0 160px; }
             .product-card img { height: 150px; }
+            .carousel-btn { display: none; } /* En móvil se desliza con el dedo */
+            .carousel-btn.prev { left: 0; }
+            .carousel-btn.next { right: 0; }
         }
     </style>
 </head>
@@ -104,59 +153,67 @@
         <p>Descubrí las fragancias que están redefiniendo el mercado árabe.</p>
     </section>
 
-    <!-- SECCIÓN: LATTAFA (CARRUSEL) -->
+    <!-- SECCIÓN: LATTAFA (CARRUSEL CON FLECHAS) -->
     <section class="brand-section">
         <h2 class="brand-title">Lattafa</h2>
-        <div class="carousel">
-            
-            <!-- Producto Lattafa 1 -->
-            <div class="product-card" onclick="openModal('Asad', 'Lattafa', '$120.000', 'asad.jpg', 'Salida: Piña, Bergamota, Pimienta Negra.<br>Corazón: Café, Pachulí, Iris.<br>Fondo: Vainilla, Ámbar, Maderas.', 'Ideal para salidas nocturnas y climas fríos. Un aroma seductor y potente.', 'Armaf - Club de Nuit Intense', 'Comparte la intensidad de las maderas y la vainilla, pero con un toque más cítrico.')">
-                <img src="asad.jpg" alt="Asad">
-                <h3>Asad</h3>
-                <p>Lattafa</p>
-            </div>
+        <div class="carousel-wrapper">
+            <button class="carousel-btn prev" onclick="scrollCarousel('lattafa-track', -1)">&#10094;</button>
+            <div class="carousel-track" id="lattafa-track">
+                
+                <!-- Producto Lattafa 1 -->
+                <div class="product-card" onclick="openModal('Asad', 'Lattafa', '$120.000', 'asad.jpg', 'Salida: Piña, Bergamota, Pimienta Negra.<br>Corazón: Café, Pachulí, Iris.<br>Fondo: Vainilla, Ámbar, Maderas.', 'Ideal para salidas nocturnas y climas fríos. Un aroma seductor y potente.', 'Armaf - Club de Nuit Intense', 'Comparte la intensidad de las maderas y la vainilla, pero con un toque más cítrico.')">
+                    <img src="asad.jpg" alt="Asad">
+                    <h3>Asad</h3>
+                    <p>Lattafa</p>
+                </div>
 
-            <!-- Producto Lattafa 2 -->
-            <div class="product-card" onclick="openModal('Asad Bourbon', 'Lattafa', '$130.000', 'asad-bourbon.jpg', 'Salida: Canela, Lavanda, Bergamota.<br>Corazón: Cuero, Cacao, Nuez Moscada.<br>Fondo: Vainilla, Ámbar, Maderas.', 'Perfecto para eventos formales y citas nocturnas. Elegante y cálido.', 'Maison d\'Orin - The Kingdom', 'Si te gusta el cuero y el cacao, The Kingdom te dará una vibra similar pero más fresca.')">
-                <img src="asad-bourbon.jpg" alt="Asad Bourbon">
-                <h3>Asad Bourbon</h3>
-                <p>Lattafa</p>
-            </div>
+                <!-- Producto Lattafa 2 -->
+                <div class="product-card" onclick="openModal('Asad Bourbon', 'Lattafa', '$130.000', 'asad-bourbon.jpg', 'Salida: Canela, Lavanda, Bergamota.<br>Corazón: Cuero, Cacao, Nuez Moscada.<br>Fondo: Vainilla, Ámbar, Maderas.', 'Perfecto para eventos formales y citas nocturnas. Elegante y cálido.', 'Maison d\'Orin - The Kingdom', 'Si te gusta el cuero y el cacao, The Kingdom te dará una vibra similar pero más fresca.')">
+                    <img src="asad-bourbon.jpg" alt="Asad Bourbon">
+                    <h3>Asad Bourbon</h3>
+                    <p>Lattafa</p>
+                </div>
 
-            <!-- Producto Lattafa 3 -->
-            <div class="product-card" onclick="openModal('The Kingdom', 'Lattafa', '$135.000', 'the-kingdom.jpg', 'Salida: Notas frutales, Bergamota.<br>Corazón: Lavanda, Salvia, Geranio.<br>Fondo: Vainilla, Habas Tonka, Ámbar.', 'Un aroma versátil para la oficina o eventos de día. Sofisticado y limpio.', 'Armaf - Odyssey Homme', 'Compiten en la misma liga de aromas versátiles y elegantes para el día a día.')">
-                <img src="the-kingdom.jpg" alt="The Kingdom">
-                <h3>The Kingdom</h3>
-                <p>Lattafa</p>
-            </div>
+                <!-- Producto Lattafa 3 -->
+                <div class="product-card" onclick="openModal('The Kingdom', 'Lattafa', '$135.000', 'the-kingdom.jpg', 'Salida: Notas frutales, Bergamota.<br>Corazón: Lavanda, Salvia, Geranio.<br>Fondo: Vainilla, Habas Tonka, Ámbar.', 'Un aroma versátil para la oficina o eventos de día. Sofisticado y limpio.', 'Armaf - Odyssey Homme', 'Compiten en la misma liga de aromas versátiles y elegantes para el día a día.')">
+                    <img src="the-kingdom.jpg" alt="The Kingdom">
+                    <h3>The Kingdom</h3>
+                    <p>Lattafa</p>
+                </div>
 
-            <!-- Producto Lattafa 4 -->
-            <div class="product-card" onclick="openModal('Raghba', 'Lattafa', '$110.000', 'raghba.jpg', 'Salida: Notas dulces y especiadas.<br>Corazón: Incienso, Canela, Oud.<br>Fondo: Vainilla, Azúcar, Maderas.', 'Ideal para noches frías y ocasiones especiales. Dulce, cálido y oriental.', 'Lattafa - Khamrah', 'Si te gusta el dulzor del oud y la vainilla, Khamrah es el siguiente paso lógico.')">
-                <img src="raghba.jpg" alt="Raghba">
-                <h3>Raghba</h3>
-                <p>Lattafa</p>
-            </div>
+                <!-- Producto Lattafa 4 -->
+                <div class="product-card" onclick="openModal('Raghba', 'Lattafa', '$110.000', 'raghba.jpg', 'Salida: Notas dulces y especiadas.<br>Corazón: Incienso, Canela, Oud.<br>Fondo: Vainilla, Azúcar, Maderas.', 'Ideal para noches frías y ocasiones especiales. Dulce, cálido y oriental.', 'Lattafa - Khamrah', 'Si te gusta el dulzor del oud y la vainilla, Khamrah es el siguiente paso lógico.')">
+                    <img src="raghba.jpg" alt="Raghba">
+                    <h3>Raghba</h3>
+                    <p>Lattafa</p>
+                </div>
 
+            </div>
+            <button class="carousel-btn next" onclick="scrollCarousel('lattafa-track', 1)">&#10095;</button>
         </div>
     </section>
 
-    <!-- SECCIÓN: RASASI (CARRUSEL) -->
+    <!-- SECCIÓN: RASASI (CARRUSEL CON FLECHAS) -->
     <section class="brand-section" style="background: var(--bg-gris);">
         <h2 class="brand-title">Rasasi</h2>
-        <div class="carousel">
-            
-            <!-- Producto Rasasi 1 -->
-            <div class="product-card" onclick="openModal('Hawas Ice', 'Rasasi', '$145.000', 'hawas-ice.jpg', 'Salida: Bergamota, Menta, Manzana.<br>Corazón: Canela, Ciruela.<br>Fondo: Ámbar, Maderas, Musgo.', 'El perfume perfecto para el día a día, climas cálidos y para destacar con frescura.', 'Armaf - Club de Nuit Milestone', 'Comparte esa apertura frutal y marina que tanto refresca en verano.')">
-                <img src="hawas-ice.jpg" alt="Hawas Ice">
-                <h3>Hawas Ice</h3>
-                <p>Rasasi</p>
-            </div>
+        <div class="carousel-wrapper">
+            <button class="carousel-btn prev" onclick="scrollCarousel('rasasi-track', -1)">&#10094;</button>
+            <div class="carousel-track" id="rasasi-track">
+                
+                <!-- Producto Rasasi 1 -->
+                <div class="product-card" onclick="openModal('Hawas Ice', 'Rasasi', '$145.000', 'hawas-ice.jpg', 'Salida: Bergamota, Menta, Manzana.<br>Corazón: Canela, Ciruela.<br>Fondo: Ámbar, Maderas, Musgo.', 'El perfume perfecto para el día a día, climas cálidos y para destacar con frescura.', 'Armaf - Club de Nuit Milestone', 'Comparte esa apertura frutal y marina que tanto refresca en verano.')">
+                    <img src="hawas-ice.jpg" alt="Hawas Ice">
+                    <h3>Hawas Ice</h3>
+                    <p>Rasasi</p>
+                </div>
 
-            <!-- Placeholder para que veas cómo se desliza -->
-            <div class="product-card" style="display: flex; align-items: center; justify-content: center; color: #ccc; cursor: default;">
-                <p>Más perfumes<br>próximamente...</p>
-            </div>
+                <!-- Placeholder -->
+                <div class="product-card" style="display: flex; align-items: center; justify-content: center; color: #ccc; cursor: default;">
+                    <p>Más perfumes<br>próximamente...</p>
+                </div>
 
+            </div>
+            <button class="carousel-btn next" onclick="scrollCarousel('rasasi-track', 1)">&#10095;</button>
         </div>
     </section>
 
@@ -186,7 +243,7 @@
                     <div class="accordion-body"><p id="modal-occasion"></p></div>
                 </div>
 
-                <!-- Acordeón 3: Sugerencia -->
+                <!-- Sugerencia -->
                 <div class="suggestion-box">
                     <h4>✨ Sugerencia Maison d'Orin</h4>
                     <p id="modal-sug-text">...</p>
@@ -199,7 +256,18 @@
     </div>
 
 <script>
-    // Abrir Modal con datos específicos
+    // 1. Lógica para los Carruseles (Flechas)
+    function scrollCarousel(trackId, direction) {
+        const track = document.getElementById(trackId);
+        // Calculamos el ancho de la tarjeta + el gap (aprox 240px)
+        const scrollAmount = 240 * direction; 
+        track.scrollBy({
+            left: scrollAmount,
+            behavior: 'smooth'
+        });
+    }
+
+    // 2. Abrir Modal con datos específicos
     function openModal(name, brand, price, img, notes, occasion, sugName, sugText) {
         document.getElementById('modal-title').innerText = name;
         document.getElementById('modal-brand').innerText = brand;
@@ -216,19 +284,19 @@
         document.getElementById('product-modal').classList.add('active');
     }
 
-    // Cerrar Modal
+    // 3. Cerrar Modal
     function closeModal() {
         document.getElementById('product-modal').classList.remove('active');
     }
 
-    // Abrir/Cerrar Acordeón
+    // 4. Abrir/Cerrar Acordeón
     function toggleAccordion(element) {
         element.classList.toggle('active');
         let icon = element.querySelector('.accordion-header span');
         icon.innerText = element.classList.contains('active') ? '-' : '+';
     }
 
-    // Cerrar al hacer clic fuera
+    // 5. Cerrar al hacer clic fuera
     document.getElementById('product-modal').addEventListener('click', function(e) {
         if (e.target === this) closeModal();
     });
