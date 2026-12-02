@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maison d'Orin | Hawas Ice</title>
+    <title>Maison d'Orin | Colección</title>
     <!-- Tipografías Premium -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
     
@@ -19,6 +19,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { background-color: var(--bg-negro); color: var(--blanco); font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
         
+        /* HERO (Hawas Ice destacado) */
         .hero-section { display: flex; align-items: center; justify-content: space-between; min-height: 100vh; padding: 0 5%; background: radial-gradient(circle at 80% 50%, rgba(212, 175, 55, 0.1) 0%, var(--bg-negro) 60%); }
         .hero-content { flex: 1; max-width: 500px; }
         .eyebrow { font-size: 12px; letter-spacing: 4px; color: var(--dorado); text-transform: uppercase; margin-bottom: 20px; }
@@ -41,36 +42,67 @@
         section { padding: 100px 5%; }
         .section-title { font-family: 'Cinzel', serif; font-size: 2.5rem; text-align: center; color: #fff; margin-bottom: 60px; }
         
-        .notas-section { background-color: var(--bg-oscuro); }
-        .notas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; }
-        .nota-card { padding: 30px; border-left: 1px solid #333; transition: transform 0.3s; }
-        .nota-card:hover { transform: translateX(10px); border-left-color: var(--dorado); }
-        .nota-num { font-family: 'Cinzel', serif; font-size: 2rem; color: var(--dorado); opacity: 0.5; }
-        .nota-card h3 { font-family: 'Cinzel', serif; font-size: 1.5rem; margin: 10px 0; color: #fff; }
-        .nota-card p { color: var(--gris); line-height: 1.6; }
+        /* --- SECCIÓN DE PRODUCTOS (Galería de 5) --- */
+        .products-section { background-color: var(--bg-oscuro); }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .product-card {
+            background-color: var(--bg-negro);
+            padding: 20px;
+            border: 1px solid #222;
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            border-radius: 10px;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--dorado);
+        }
+        .product-card-img {
+            width: 100%;
+            height: 300px;
+            object-fit: contain; /* Para que el frasco no se corte */
+            margin-bottom: 20px;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+        }
+        .product-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        .product-card .brand {
+            font-size: 0.8rem;
+            color: var(--gris);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .product-card .price {
+            color: var(--dorado);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
         
-        .table-container { max-width: 900px; margin: 0 auto; overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; text-align: left; }
-        th, td { padding: 20px; border-bottom: 1px solid #333; }
-        th { font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--gris); }
-        .highlight { background-color: rgba(212, 175, 55, 0.05); color: var(--dorado); font-weight: 600; }
-        
-        .reviews-section { background-color: var(--bg-oscuro); }
+        /* FAQ y Reseñas (Mantenemos el estilo) */
+        .reviews-section { background-color: var(--bg-negro); }
         .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
-        .review-card { background-color: var(--bg-negro); padding: 30px; border: 1px solid #222; border-radius: 10px; }
+        .review-card { background-color: var(--bg-oscuro); padding: 30px; border: 1px solid #222; border-radius: 10px; }
         .review-card p { font-style: italic; color: var(--gris); margin-bottom: 20px; line-height: 1.6; }
         .review-card span { color: var(--dorado); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
-        
-        .guarantee-section { text-align: center; }
-        .guarantee-box { border: 1px solid var(--dorado); padding: 60px; max-width: 800px; margin: 0 auto; }
-        .guarantee-box h2 { font-family: 'Cinzel', serif; color: var(--dorado); margin-bottom: 20px; font-size: 2rem; }
-        .guarantee-box p { color: var(--gris); font-size: 1.1rem; line-height: 1.8; }
         
         .faq-section { background-color: var(--bg-oscuro); }
         .faq-container { max-width: 800px; margin: 0 auto; }
         .faq-item { border-bottom: 1px solid #333; padding: 20px 0; }
         .faq-item h3 { color: #fff; font-family: 'Cinzel', serif; font-size: 1.2rem; margin-bottom: 10px; cursor: pointer; }
-        .faq-item p { color: var(--gris); line-height: 1.6; }
+        .faq-item p { color: var(--gris); line-height: 1.6; display: none; }
         
         .final-cta { text-align: center; padding: 120px 5%; background: linear-gradient(180deg, var(--bg-negro) 0%, #050505 100%); }
         .final-cta h2 { font-family: 'Cinzel', serif; font-size: 3rem; color: #fff; margin-bottom: 40px; }
@@ -85,18 +117,15 @@
             .hero-gallery { margin-top: 50px; }
             .product-title { font-size: 3.5rem; }
             .trust-icons { justify-content: center; flex-wrap: wrap; }
-            .notas-grid { grid-template-columns: 1fr; }
-            .nota-card { text-align: center; border-left: none; border-bottom: 1px solid #333; padding-bottom: 20px; }
-            .nota-card:hover { transform: none; }
             .section-title { font-size: 2rem; }
             .final-cta h2 { font-size: 2rem; }
-            .guarantee-box { padding: 30px; }
         }
     </style>
 </head>
 <body>
 
 <div class="pp-ht">
+    <!-- HERO -->
     <section class="hero-section">
         <div class="hero-content fade-in">
             <p class="eyebrow">Maison d'Orin Parfums</p>
@@ -108,7 +137,7 @@
                 <span class="cuotas">Hasta 6 cuotas sin interés</span>
             </div>
 
-            <a href="#comprar" class="btn-cta">Comprar Ahora</a>
+            <a href="https://wa.me/TU_NUMERO" class="btn-cta" target="_blank">Comprar Ahora</a>
 
             <div class="trust-icons">
                 <span>✓ Envío Asegurado</span>
@@ -119,52 +148,64 @@
 
         <div class="hero-gallery fade-in">
             <div class="glow-bg"></div>
-            <img src="https://fimgs.net/mdimg/perfume/375x394.67941.jpg" alt="Hawas Ice" class="main-image floating">
+            <img src="hawas-ice.jpg" alt="Hawas Ice" class="main-image floating">
         </div>
     </section>
 
-    <section class="notas-section fade-in">
-        <h2 class="section-title">La Experiencia</h2>
-        <div class="notas-grid">
-            <div class="nota-card">
-                <span class="nota-num">I</span>
-                <h3>Salida</h3>
-                <p>Bergamota, Menta y Notas Marinas. Un impacto helado inmediato.</p>
+    <!-- SECCIÓN DE PRODUCTOS (LOS 5 PERFUMES) -->
+    <section class="products-section fade-in">
+        <h2 class="section-title">Nuestra Colección</h2>
+        <div class="products-grid">
+            
+            <!-- Producto 1: Hawas Ice -->
+            <div class="product-card">
+                <img src="hawas-ice.jpg" alt="Hawas Ice" class="product-card-img">
+                <h3>Hawas Ice</h3>
+                <p class="brand">Rasasi</p>
+                <span class="price">$145.000</span>
+                <a href="https://wa.me/TU_NUMERO" class="btn-cta" style="padding: 10px 20px; font-size: 12px;">Comprar</a>
             </div>
-            <div class="nota-card">
-                <span class="nota-num">II</span>
-                <h3>Corazón</h3>
-                <p>Canela y Ciruela. El equilibrio perfecto entre frescura y sensualidad.</p>
+
+            <!-- Producto 2: Asad -->
+            <div class="product-card">
+                <img src="asad.jpg" alt="Asad" class="product-card-img">
+                <h3>Asad</h3>
+                <p class="brand">Lattafa</p>
+                <span class="price">$120.000</span>
+                <a href="https://wa.me/TU_NUMERO" class="btn-cta" style="padding: 10px 20px; font-size: 12px;">Comprar</a>
             </div>
-            <div class="nota-card">
-                <span class="nota-num">III</span>
-                <h3>Fondo</h3>
-                <p>Ámbar, Maderas y Musgo. La huella que perdura en tu piel por horas.</p>
+
+            <!-- Producto 3: Asad Bourbon -->
+            <div class="product-card">
+                <img src="asad-bourbon.jpg" alt="Asad Bourbon" class="product-card-img">
+                <h3>Asad Bourbon</h3>
+                <p class="brand">Lattafa</p>
+                <span class="price">$130.000</span>
+                <a href="https://wa.me/TU_NUMERO" class="btn-cta" style="padding: 10px 20px; font-size: 12px;">Comprar</a>
             </div>
+
+            <!-- Producto 4: The Kingdom -->
+            <div class="product-card">
+                <img src="the-kingdom.jpg" alt="The Kingdom" class="product-card-img">
+                <h3>The Kingdom</h3>
+                <p class="brand">Lattafa</p>
+                <span class="price">$135.000</span>
+                <a href="https://wa.me/TU_NUMERO" class="btn-cta" style="padding: 10px 20px; font-size: 12px;">Comprar</a>
+            </div>
+
+            <!-- Producto 5: Raghba -->
+            <div class="product-card">
+                <img src="raghba.jpg" alt="Raghba" class="product-card-img">
+                <h3>Raghba</h3>
+                <p class="brand">Lattafa</p>
+                <span class="price">$110.000</span>
+                <a href="https://wa.me/TU_NUMERO" class="btn-cta" style="padding: 10px 20px; font-size: 12px;">Comprar</a>
+            </div>
+
         </div>
     </section>
 
-    <section class="compare-section fade-in">
-        <h2 class="section-title">¿Por qué elegir Hawas Ice?</h2>
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Característica</th>
-                        <th class="highlight">Maison d'Orin</th>
-                        <th>Alternativa Barata</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td>Concentración</td><td class="highlight">Eau de Parfum (Alta)</td><td>Eau de Toilette (Baja)</td></tr>
-                    <tr><td>Duración</td><td class="highlight">8 a 12 Horas</td><td>3 a 4 Horas</td></tr>
-                    <tr><td>Proyección</td><td class="highlight">Estela potente</td><td>Apenas se siente</td></tr>
-                    <tr><td>Empaque</td><td class="highlight">Estuche de lujo</td><td>Caja genérica</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
+    <!-- RESEÑAS -->
     <section class="reviews-section fade-in">
         <h2 class="section-title">Lo que dicen ellos</h2>
         <div class="reviews-grid">
@@ -174,22 +215,17 @@
         </div>
     </section>
 
-    <section class="guarantee-section fade-in">
-        <div class="guarantee-box">
-            <h2>Garantía Maison d'Orin</h2>
-            <p>Si el producto llega dañado o no es lo que esperabas, te devolvemos el 100% de tu dinero dentro de los 30 días. Sin preguntas.</p>
-        </div>
-    </section>
-
+    <!-- FAQ -->
     <section class="faq-section fade-in">
         <h2 class="section-title">Preguntas Frecuentes</h2>
         <div class="faq-container">
-            <div class="faq-item"><h3>¿Es 100% original?</h3><p>Sí, todos nuestros productos son originales, sellados de fábrica y con garantía de autenticidad.</p></div>
+            <div class="faq-item"><h3>¿Son 100% originales?</h3><p>Sí, todos nuestros productos son originales, sellados de fábrica y con garantía de autenticidad.</p></div>
             <div class="faq-item"><h3>¿Cuánto tarda el envío?</h3><p>Enviamos a todo el país. CABA y GBA en 24-48hs. Resto del país en 3 a 5 días hábiles.</p></div>
             <div class="faq-item"><h3>¿Puedo devolverlo?</h3><p>Sí, tenés 30 días para devolverlo si no te gusta, siempre que esté sin usar y en su empaque original.</p></div>
         </div>
     </section>
 
+    <!-- CTA FINAL -->
     <section class="final-cta fade-in" id="comprar">
         <h2>¿Listo para dejar tu huella?</h2>
         <a href="https://wa.me/TU_NUMERO" class="btn-cta" target="_blank">Comprar por WhatsApp</a>
@@ -202,6 +238,7 @@
 
 <script>
     document.addEventListener("DOMContentLoaded", () => {
+        // Animación de aparición (Fade-in)
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) entry.target.classList.add('visible');
@@ -209,6 +246,7 @@
         }, { threshold: 0.1 });
         document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
 
+        // Acordeón para las Preguntas Frecuentes
         const faqItems = document.querySelectorAll('.faq-item h3');
         faqItems.forEach(item => {
             item.addEventListener('click', () => {
@@ -216,7 +254,6 @@
                 answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
             });
         });
-        document.querySelectorAll('.faq-item p').forEach(p => p.style.display = 'none');
     });
 </script>
 </body>
