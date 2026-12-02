@@ -7,297 +7,230 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
     
     <style>
-        /* --- ESTILOS GENERALES --- */
+        /* --- PALETA CLARA Y MINIMALISTA (Estilo Juleriaque) --- */
         :root {
-            --bg-negro: #0a0a0a;
-            --bg-oscuro: #111111;
-            --blanco: #f4f4f4;
-            --dorado: #D4AF37;
-            --gris: #888888;
+            --bg-blanco: #ffffff;
+            --bg-gris: #f9f9f9;
+            --texto-negro: #111111;
+            --texto-gris: #666666;
+            --borde: #e0e0e0;
+            --dorado: #b89b5e; /* Un dorado más sutil para fondo blanco */
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background-color: var(--bg-negro); color: var(--blanco); font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+        body { background-color: var(--bg-blanco); color: var(--texto-negro); font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
         
-        /* HERO */
-        .hero-section { display: flex; align-items: center; justify-content: space-between; min-height: 100vh; padding: 0 5%; background: radial-gradient(circle at 80% 50%, rgba(212, 175, 55, 0.1) 0%, var(--bg-negro) 60%); }
-        .hero-content { flex: 1; max-width: 500px; }
-        .eyebrow { font-size: 12px; letter-spacing: 4px; color: var(--dorado); text-transform: uppercase; margin-bottom: 20px; }
-        .product-title { font-family: 'Cinzel', serif; font-size: 5rem; line-height: 1; color: #fff; margin-bottom: 20px; }
-        .gold-italic { font-style: italic; color: var(--dorado); }
-        .promise { font-size: 1.1rem; color: var(--gris); line-height: 1.6; margin-bottom: 30px; }
-        .price-block { margin-bottom: 30px; }
-        .price { font-size: 2rem; font-weight: 600; color: #fff; display: block; }
-        .btn-cta { display: inline-block; padding: 18px 40px; background-color: var(--dorado); color: var(--bg-negro); text-decoration: none; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; transition: transform 0.3s ease, box-shadow 0.3s ease; border: none; cursor: pointer; }
-        .btn-cta:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3); }
-        .trust-icons { margin-top: 40px; display: flex; gap: 20px; font-size: 0.8rem; color: #666; }
-        
-        .hero-gallery { flex: 1; display: flex; justify-content: center; position: relative; perspective: 1000px; }
-        .glow-bg { position: absolute; width: 350px; height: 350px; background: var(--dorado); filter: blur(150px); opacity: 0.25; border-radius: 50%; z-index: 1; }
-        .main-image { width: 100%; max-width: 400px; z-index: 2; filter: drop-shadow(0 20px 30px rgba(0,0,0,0.8)); }
-        .floating { animation: float 5s ease-in-out infinite; }
-        @keyframes float { 0% { transform: translateY(0px) rotateY(0deg); } 50% { transform: translateY(-20px) rotateY(5deg); } 100% { transform: translateY(0px) rotateY(0deg); } }
+        /* HEADER */
+        header { text-align: center; padding: 20px; border-bottom: 1px solid var(--borde); background: var(--bg-blanco); position: sticky; top: 0; z-index: 100; }
+        .logo { font-family: 'Cinzel', serif; font-size: 2rem; letter-spacing: 2px; font-weight: 700; }
+        .nav-categories { display: flex; justify-content: center; gap: 30px; margin-top: 15px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: var(--texto-gris); }
+        .nav-categories span { cursor: pointer; transition: color 0.3s; }
+        .nav-categories span:hover { color: var(--texto-negro); }
 
-        section { padding: 100px 5%; }
-        .section-title { font-family: 'Cinzel', serif; font-size: 2.5rem; text-align: center; color: #fff; margin-bottom: 40px; }
-        
-        /* --- FILTROS --- */
-        .filter-buttons { display: flex; justify-content: center; gap: 20px; margin-bottom: 50px; }
-        .filter-btn { background: transparent; border: 1px solid #333; color: var(--gris); padding: 10px 30px; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; transition: all 0.3s; }
-        .filter-btn:hover, .filter-btn.active { border-color: var(--dorado); color: var(--dorado); }
+        /* BANNER HERO */
+        .hero { background: var(--bg-gris); padding: 60px 20px; text-align: center; }
+        .hero h1 { font-family: 'Cinzel', serif; font-size: 3rem; margin-bottom: 10px; }
+        .hero p { color: var(--texto-gris); font-size: 1.1rem; }
 
-        /* --- SECCIÓN DE PRODUCTOS --- */
-        .products-section { background-color: var(--bg-oscuro); }
-        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
-        .product-card { background-color: var(--bg-negro); padding: 20px; border: 1px solid #222; text-align: center; transition: transform 0.3s ease, border-color 0.3s ease; border-radius: 10px; cursor: pointer; position: relative; }
-        .product-card:hover { transform: translateY(-10px); border-color: var(--dorado); }
-        .product-card-img { width: 100%; height: 250px; object-fit: contain; margin-bottom: 20px; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5)); }
-        .product-card h3 { font-family: 'Cinzel', serif; font-size: 1.3rem; color: #fff; margin-bottom: 5px; }
-        .product-card .brand { font-size: 0.8rem; color: var(--gris); margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
-        .product-card .price { color: var(--dorado); font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; display: block; }
+        /* SECCIÓN DE MARCAS (CARRUSELES) */
+        .brand-section { padding: 50px 5%; }
+        .brand-title { font-family: 'Cinzel', serif; font-size: 1.8rem; margin-bottom: 20px; border-bottom: 2px solid var(--texto-negro); display: inline-block; padding-bottom: 5px; }
         
-        /* --- MODAL (VENTANA FLOTANTE) --- */
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
+        /* CARRUSEL (EFECTO ISLA DESLIZABLE) */
+        .carousel { display: flex; overflow-x: auto; gap: 20px; padding-bottom: 20px; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; }
+        .carousel::-webkit-scrollbar { display: none; } /* Ocultar barra de scroll en Chrome/Safari */
+        
+        /* TARJETA DE PRODUCTO */
+        .product-card { flex: 0 0 220px; scroll-snap-align: start; background: var(--bg-blanco); border: 1px solid var(--borde); padding: 15px; text-align: center; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .product-card img { width: 100%; height: 200px; object-fit: contain; margin-bottom: 15px; }
+        .product-card h3 { font-size: 1rem; font-weight: 500; margin-bottom: 5px; }
+        .product-card p { font-size: 0.9rem; color: var(--texto-gris); }
+
+        /* --- MODAL (FICHA DE PRODUCTO) --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.95); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; overflow-y: auto; }
         .modal-overlay.active { display: flex; }
-        .modal-content { background: var(--bg-oscuro); border: 1px solid var(--dorado); max-width: 800px; width: 100%; display: flex; gap: 40px; padding: 40px; position: relative; border-radius: 10px; flex-wrap: wrap; }
-        .modal-close { position: absolute; top: 15px; right: 20px; color: var(--gris); font-size: 24px; cursor: pointer; background: none; border: none; transition: color 0.3s; }
-        .modal-close:hover { color: var(--dorado); }
-        .modal-img { flex: 1; min-width: 250px; display: flex; justify-content: center; align-items: center; }
-        .modal-img img { width: 100%; max-width: 250px; height: auto; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.8)); }
-        .modal-info { flex: 2; min-width: 300px; text-align: left; }
-        .modal-info h2 { font-family: 'Cinzel', serif; font-size: 2.5rem; color: #fff; margin-bottom: 10px; }
-        .modal-info .modal-price { color: var(--dorado); font-size: 1.5rem; font-weight: 600; display: block; margin-bottom: 20px; }
-        .modal-info h4 { color: var(--dorado); font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; margin-top: 20px; }
-        .modal-info p { color: var(--gris); line-height: 1.6; font-size: 0.95rem; }
+        .modal-content { background: var(--bg-blanco); border: 1px solid var(--borde); max-width: 900px; width: 100%; display: flex; gap: 40px; padding: 40px; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+        .modal-close { position: absolute; top: 20px; right: 25px; font-size: 30px; cursor: pointer; color: var(--texto-gris); background: none; border: none; }
+        .modal-close:hover { color: var(--texto-negro); }
+        
+        .modal-img { flex: 1; display: flex; justify-content: center; align-items: center; background: var(--bg-gris); padding: 20px; }
+        .modal-img img { width: 100%; max-width: 300px; height: auto; }
+        
+        .modal-info { flex: 1.5; }
+        .modal-info h2 { font-family: 'Cinzel', serif; font-size: 2.2rem; margin-bottom: 10px; }
+        .modal-info .brand-name { color: var(--texto-gris); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 20px; display: block;}
+        .modal-info .price { font-size: 1.5rem; font-weight: 600; margin-bottom: 30px; display: block; }
 
-        /* FAQ y Reseñas */
-        .reviews-section { background-color: var(--bg-negro); }
-        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
-        .review-card { background-color: var(--bg-oscuro); padding: 30px; border: 1px solid #222; border-radius: 10px; }
-        .review-card p { font-style: italic; color: var(--gris); margin-bottom: 20px; line-height: 1.6; }
-        .review-card span { color: var(--dorado); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
-        
-        .faq-section { background-color: var(--bg-oscuro); }
-        .faq-container { max-width: 800px; margin: 0 auto; }
-        .faq-item { border-bottom: 1px solid #333; padding: 20px 0; }
-        .faq-item h3 { color: #fff; font-family: 'Cinzel', serif; font-size: 1.2rem; margin-bottom: 10px; cursor: pointer; }
-        .faq-item p { color: var(--gris); line-height: 1.6; display: none; }
-        
-        .final-cta { text-align: center; padding: 120px 5%; background: linear-gradient(180deg, var(--bg-negro) 0%, #050505 100%); }
-        .final-cta h2 { font-family: 'Cinzel', serif; font-size: 3rem; color: #fff; margin-bottom: 40px; }
-        
-        footer { text-align: center; padding: 30px; color: #444; font-size: 0.8rem; border-top: 1px solid #222; }
-        
-        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
-        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        /* ACORDEÓN DE DETALLES */
+        .accordion { border-top: 1px solid var(--borde); margin-bottom: 15px; }
+        .accordion-header { width: 100%; text-align: left; background: none; border: none; padding: 15px 0; font-size: 1rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .accordion-body p { padding-bottom: 15px; color: var(--texto-gris); font-size: 0.95rem; line-height: 1.6; }
+        .accordion.active .accordion-body { max-height: 200px; }
 
-        @media (max-width: 900px) {
-            .hero-section { flex-direction: column; text-align: center; padding-top: 100px; }
-            .hero-gallery { margin-top: 50px; }
-            .product-title { font-size: 3.5rem; }
-            .trust-icons { justify-content: center; flex-wrap: wrap; }
-            .section-title { font-size: 2rem; }
-            .final-cta h2 { font-size: 2rem; }
-            .modal-content { padding: 20px; text-align: center; }
-            .modal-info { text-align: center; }
+        /* SUGERENCIA (CROSS-SELL) */
+        .suggestion-box { background: var(--bg-gris); padding: 20px; margin-top: 20px; border-left: 3px solid var(--dorado); }
+        .suggestion-box h4 { font-family: 'Cinzel', serif; font-size: 1.1rem; margin-bottom: 10px; color: var(--texto-negro); }
+        .suggestion-box p { font-size: 0.9rem; color: var(--texto-gris); margin-bottom: 10px; }
+        .suggestion-box .sug-link { color: var(--dorado); text-decoration: none; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+        .suggestion-box .sug-link:hover { text-decoration: underline; }
+
+        .btn-buy { display: block; width: 100%; padding: 15px; background: var(--texto-negro); color: #fff; text-align: center; text-decoration: none; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-top: 30px; transition: background 0.3s; }
+        .btn-buy:hover { background: var(--dorado); }
+
+        @media (max-width: 768px) {
+            .modal-content { flex-direction: column; padding: 20px; gap: 20px; }
+            .carousel { gap: 10px; }
+            .product-card { flex: 0 0 160px; }
+            .product-card img { height: 150px; }
         }
     </style>
 </head>
 <body>
 
-<div class="pp-ht">
+    <!-- HEADER -->
+    <header>
+        <div class="logo">MAISON D'ORIN</div>
+        <div class="nav-categories">
+            <span>Hombre</span>
+            <span>Mujer</span>
+            <span>Unisex</span>
+        </div>
+    </header>
+
     <!-- HERO -->
-    <section class="hero-section">
-        <div class="hero-content fade-in">
-            <p class="eyebrow">Maison d'Orin Parfums</p>
-            <h1 class="product-title">Hawas <span class="gold-italic">Ice</span></h1>
-            <p class="promise">La estela helada que define tu presencia. Un Eau de Parfum para el hombre que no pasa desapercibido.</p>
-            
-            <div class="price-block">
-                <span class="price">$145.000</span>
-            </div>
-
-            <a href="https://wa.me/TU_NUMERO" class="btn-cta" target="_blank">Comprar Ahora</a>
-
-            <div class="trust-icons">
-                <span>✓ Envío Asegurado</span>
-                <span>✓ 100% Original</span>
-                <span>✓ Pago Seguro</span>
-            </div>
-        </div>
-
-        <div class="hero-gallery fade-in">
-            <div class="glow-bg"></div>
-            <img src="hawas-ice.jpg" alt="Hawas Ice" class="main-image floating">
-        </div>
+    <section class="hero">
+        <h1>Colección Exclusiva</h1>
+        <p>Descubrí las fragancias que están redefiniendo el mercado árabe.</p>
     </section>
 
-    <!-- SECCIÓN DE PRODUCTOS CON FILTRO -->
-    <section class="products-section fade-in" id="coleccion">
-        <h2 class="section-title">Nuestra Colección</h2>
-        
-        <!-- Filtros Hombre/Mujer -->
-        <div class="filter-buttons">
-            <button class="filter-btn active" onclick="filterProducts('all')">Todos</button>
-            <button class="filter-btn" onclick="filterProducts('hombre')">Hombre</button>
-            <button class="filter-btn" onclick="filterProducts('mujer')">Mujer</button>
-        </div>
-
-        <div class="products-grid" id="products-grid">
+    <!-- SECCIÓN: LATTAFA (CARRUSEL) -->
+    <section class="brand-section">
+        <h2 class="brand-title">Lattafa</h2>
+        <div class="carousel">
             
-            <!-- Producto 1: Hawas Ice (Hombre) -->
-            <div class="product-card" data-category="hombre" onclick="openModal('Hawas Ice', 'Rasasi', '$145.000', 'hawas-ice.jpg', 'Salida: Bergamota, Menta, Manzana. Corazón: Canela, Ciruela. Fondo: Ámbar, Maderas, Musgo.', 'Ideal para el día a día, climas cálidos y ocasiones donde busques destacar con frescura.')">
-                <img src="hawas-ice.jpg" alt="Hawas Ice" class="product-card-img">
-                <h3>Hawas Ice</h3>
-                <p class="brand">Rasasi</p>
-                <span class="price">$145.000</span>
-            </div>
-
-            <!-- Producto 2: Asad (Hombre) -->
-            <div class="product-card" data-category="hombre" onclick="openModal('Asad', 'Lattafa', '$120.000', 'asad.jpg', 'Salida: Piña, Bergamota, Pimienta Negra. Corazón: Café, Pachulí, Iris. Fondo: Vainilla, Ámbar, Maderas.', 'Perfecto para salidas nocturnas, climas fríos y ocasiones donde quieras dejar una impresión fuerte y seductora.')">
-                <img src="asad.jpg" alt="Asad" class="product-card-img">
+            <!-- Producto Lattafa 1 -->
+            <div class="product-card" onclick="openModal('Asad', 'Lattafa', '$120.000', 'asad.jpg', 'Salida: Piña, Bergamota, Pimienta Negra.<br>Corazón: Café, Pachulí, Iris.<br>Fondo: Vainilla, Ámbar, Maderas.', 'Ideal para salidas nocturnas y climas fríos. Un aroma seductor y potente.', 'Armaf - Club de Nuit Intense', 'Comparte la intensidad de las maderas y la vainilla, pero con un toque más cítrico.')">
+                <img src="asad.jpg" alt="Asad">
                 <h3>Asad</h3>
-                <p class="brand">Lattafa</p>
-                <span class="price">$120.000</span>
+                <p>Lattafa</p>
             </div>
 
-            <!-- Producto 3: Asad Bourbon (Hombre) -->
-            <div class="product-card" data-category="hombre" onclick="openModal('Asad Bourbon', 'Lattafa', '$130.000', 'asad-bourbon.jpg', 'Salida: Canela, Lavanda, Bergamota. Corazón: Cuero, Cacao, Nuez Moscada. Fondo: Vainilla, Ámbar, Maderas.', 'Ideal para eventos formales, citas nocturnas y climas invernales. Un aroma cálido y elegante.')">
-                <img src="asad-bourbon.jpg" alt="Asad Bourbon" class="product-card-img">
+            <!-- Producto Lattafa 2 -->
+            <div class="product-card" onclick="openModal('Asad Bourbon', 'Lattafa', '$130.000', 'asad-bourbon.jpg', 'Salida: Canela, Lavanda, Bergamota.<br>Corazón: Cuero, Cacao, Nuez Moscada.<br>Fondo: Vainilla, Ámbar, Maderas.', 'Perfecto para eventos formales y citas nocturnas. Elegante y cálido.', 'Maison d\'Orin - The Kingdom', 'Si te gusta el cuero y el cacao, The Kingdom te dará una vibra similar pero más fresca.')">
+                <img src="asad-bourbon.jpg" alt="Asad Bourbon">
                 <h3>Asad Bourbon</h3>
-                <p class="brand">Lattafa</p>
-                <span class="price">$130.000</span>
+                <p>Lattafa</p>
             </div>
 
-            <!-- Producto 4: The Kingdom (Hombre) -->
-            <div class="product-card" data-category="hombre" onclick="openModal('The Kingdom', 'Lattafa', '$135.000', 'the-kingdom.jpg', 'Salida: Notas frutales, Bergamota. Corazón: Lavanda, Salvia, Geranio. Fondo: Vainilla, Habas Tonka, Ámbar.', 'Un aroma versátil y sofisticado, ideal para la oficina, reuniones de trabajo o eventos de día.')">
-                <img src="the-kingdom.jpg" alt="The Kingdom" class="product-card-img">
+            <!-- Producto Lattafa 3 -->
+            <div class="product-card" onclick="openModal('The Kingdom', 'Lattafa', '$135.000', 'the-kingdom.jpg', 'Salida: Notas frutales, Bergamota.<br>Corazón: Lavanda, Salvia, Geranio.<br>Fondo: Vainilla, Habas Tonka, Ámbar.', 'Un aroma versátil para la oficina o eventos de día. Sofisticado y limpio.', 'Armaf - Odyssey Homme', 'Compiten en la misma liga de aromas versátiles y elegantes para el día a día.')">
+                <img src="the-kingdom.jpg" alt="The Kingdom">
                 <h3>The Kingdom</h3>
-                <p class="brand">Lattafa</p>
-                <span class="price">$135.000</span>
+                <p>Lattafa</p>
             </div>
 
-            <!-- Producto 5: Raghba (Unisex/Mujer) -->
-            <div class="product-card" data-category="mujer" onclick="openModal('Raghba', 'Lattafa', '$110.000', 'raghba.jpg', 'Salida: Notas dulces y especiadas. Corazón: Incienso, Canela, Oud. Fondo: Vainilla, Azúcar, Maderas.', 'Ideal para noches frías, ocasiones especiales y para quienes buscan un aroma dulce, cálido y oriental.')">
-                <img src="raghba.jpg" alt="Raghba" class="product-card-img">
+            <!-- Producto Lattafa 4 -->
+            <div class="product-card" onclick="openModal('Raghba', 'Lattafa', '$110.000', 'raghba.jpg', 'Salida: Notas dulces y especiadas.<br>Corazón: Incienso, Canela, Oud.<br>Fondo: Vainilla, Azúcar, Maderas.', 'Ideal para noches frías y ocasiones especiales. Dulce, cálido y oriental.', 'Lattafa - Khamrah', 'Si te gusta el dulzor del oud y la vainilla, Khamrah es el siguiente paso lógico.')">
+                <img src="raghba.jpg" alt="Raghba">
                 <h3>Raghba</h3>
-                <p class="brand">Lattafa</p>
-                <span class="price">$110.000</span>
+                <p>Lattafa</p>
             </div>
 
         </div>
     </section>
 
-    <!-- MODAL (Ventana flotante de detalles) -->
+    <!-- SECCIÓN: RASASI (CARRUSEL) -->
+    <section class="brand-section" style="background: var(--bg-gris);">
+        <h2 class="brand-title">Rasasi</h2>
+        <div class="carousel">
+            
+            <!-- Producto Rasasi 1 -->
+            <div class="product-card" onclick="openModal('Hawas Ice', 'Rasasi', '$145.000', 'hawas-ice.jpg', 'Salida: Bergamota, Menta, Manzana.<br>Corazón: Canela, Ciruela.<br>Fondo: Ámbar, Maderas, Musgo.', 'El perfume perfecto para el día a día, climas cálidos y para destacar con frescura.', 'Armaf - Club de Nuit Milestone', 'Comparte esa apertura frutal y marina que tanto refresca en verano.')">
+                <img src="hawas-ice.jpg" alt="Hawas Ice">
+                <h3>Hawas Ice</h3>
+                <p>Rasasi</p>
+            </div>
+
+            <!-- Placeholder para que veas cómo se desliza -->
+            <div class="product-card" style="display: flex; align-items: center; justify-content: center; color: #ccc; cursor: default;">
+                <p>Más perfumes<br>próximamente...</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MODAL (FICHA DE PRODUCTO) -->
     <div class="modal-overlay" id="product-modal">
         <div class="modal-content">
             <button class="modal-close" onclick="closeModal()">×</button>
+            
             <div class="modal-img">
                 <img id="modal-img-src" src="" alt="Perfume">
             </div>
+            
             <div class="modal-info">
                 <h2 id="modal-title">Nombre</h2>
-                <span class="modal-price" id="modal-price">$0</span>
+                <span class="brand-name" id="modal-brand">Marca</span>
+                <span class="price" id="modal-price">$0</span>
                 
-                <h4>Notas Aromáticas</h4>
-                <p id="modal-notes">Notas...</p>
-                
-                <h4>¿Para qué situaciones?</h4>
-                <p id="modal-occasion">Ocasiones...</p>
+                <!-- Acordeón 1: Notas -->
+                <div class="accordion" onclick="toggleAccordion(this)">
+                    <button class="accordion-header">Notas Aromáticas <span>+</span></button>
+                    <div class="accordion-body"><p id="modal-notes"></p></div>
+                </div>
 
-                <a href="https://wa.me/TU_NUMERO" class="btn-cta" style="margin-top: 30px; width: 100%; text-align: center;" target="_blank">Comprar por WhatsApp</a>
+                <!-- Acordeón 2: Ocasión -->
+                <div class="accordion" onclick="toggleAccordion(this)">
+                    <button class="accordion-header">¿Para qué situaciones? <span>+</span></button>
+                    <div class="accordion-body"><p id="modal-occasion"></p></div>
+                </div>
+
+                <!-- Acordeón 3: Sugerencia -->
+                <div class="suggestion-box">
+                    <h4>✨ Sugerencia Maison d'Orin</h4>
+                    <p id="modal-sug-text">...</p>
+                    <a class="sug-link" id="modal-sug-name">Ver alternativa</a>
+                </div>
+
+                <a href="https://wa.me/TU_NUMERO" class="btn-buy" target="_blank">Comprar por WhatsApp</a>
             </div>
         </div>
     </div>
 
-    <!-- RESEÑAS -->
-    <section class="reviews-section fade-in">
-        <h2 class="section-title">Lo que dicen ellos</h2>
-        <div class="reviews-grid">
-            <div class="review-card"><p>"Increíble duración. Me lo puse a la mañana y a la noche seguía sintiéndolo en la ropa. Súper recomendado."</p><span>- Cliente Verificado</span></div>
-            <div class="review-card"><p>"El empaque es hermoso, la tapa se siente de mucha calidad. Es un perfume que destaca."</p><span>- Cliente Verificado</span></div>
-            <div class="review-card"><p>"Buscaba algo fresco pero que dure. Este superó mis expectativas. El envío llegó al día siguiente."</p><span>- Cliente Verificado</span></div>
-        </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="faq-section fade-in">
-        <h2 class="section-title">Preguntas Frecuentes</h2>
-        <div class="faq-container">
-            <div class="faq-item"><h3>¿Son 100% originales?</h3><p>Sí, todos nuestros productos son originales, sellados de fábrica y con garantía de autenticidad.</p></div>
-            <div class="faq-item"><h3>¿Cuánto tarda el envío?</h3><p>Enviamos a todo el país. CABA y GBA en 24-48hs. Resto del país en 3 a 5 días hábiles.</p></div>
-            <div class="faq-item"><h3>¿Puedo devolverlo?</h3><p>Sí, tenés 30 días para devolverlo si no te gusta, siempre que esté sin usar y en su empaque original.</p></div>
-        </div>
-    </section>
-
-    <!-- CTA FINAL -->
-    <section class="final-cta fade-in" id="comprar">
-        <h2>¿Listo para dejar tu huella?</h2>
-        <a href="https://wa.me/TU_NUMERO" class="btn-cta" target="_blank">Comprar por WhatsApp</a>
-    </section>
-
-    <footer>
-        <p>© 2026 Maison d'Orin Parfums. Todos los derechos reservados.</p>
-    </footer>
-</div>
-
 <script>
-    // 1. Lógica para los Filtros
-    function filterProducts(category) {
-        // Actualizar botones
-        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-        event.target.classList.add('active');
-
-        // Filtrar tarjetas
-        const cards = document.querySelectorAll('.product-card');
-        cards.forEach(card => {
-            if (category === 'all' || card.getAttribute('data-category') === category) {
-                card.style.display = 'block';
-            } else {
-                card.style.display = 'none';
-            }
-        });
-    }
-
-    // 2. Lógica para abrir el Modal
-    function openModal(name, brand, price, img, notes, occasion) {
-        document.getElementById('modal-title').innerText = name + ' - ' + brand;
+    // Abrir Modal con datos específicos
+    function openModal(name, brand, price, img, notes, occasion, sugName, sugText) {
+        document.getElementById('modal-title').innerText = name;
+        document.getElementById('modal-brand').innerText = brand;
         document.getElementById('modal-price').innerText = price;
         document.getElementById('modal-img-src').src = img;
-        document.getElementById('modal-notes').innerText = notes;
+        document.getElementById('modal-notes').innerHTML = notes;
         document.getElementById('modal-occasion').innerText = occasion;
+        document.getElementById('modal-sug-name').innerText = sugName;
+        document.getElementById('modal-sug-text').innerText = sugText;
         
+        // Cerrar otros acordeones al abrir
+        document.querySelectorAll('.accordion').forEach(acc => acc.classList.remove('active'));
+
         document.getElementById('product-modal').classList.add('active');
     }
 
-    // 3. Lógica para cerrar el Modal
+    // Cerrar Modal
     function closeModal() {
         document.getElementById('product-modal').classList.remove('active');
     }
 
-    // Cerrar modal al hacer clic fuera del contenido
+    // Abrir/Cerrar Acordeón
+    function toggleAccordion(element) {
+        element.classList.toggle('active');
+        let icon = element.querySelector('.accordion-header span');
+        icon.innerText = element.classList.contains('active') ? '-' : '+';
+    }
+
+    // Cerrar al hacer clic fuera
     document.getElementById('product-modal').addEventListener('click', function(e) {
-        if (e.target === this) {
-            closeModal();
-        }
-    });
-
-    // 4. Animaciones de aparición (Fade-in)
-    document.addEventListener("DOMContentLoaded", () => {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) entry.target.classList.add('visible');
-            });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
-
-        // Acordeón para las Preguntas Frecuentes
-        const faqItems = document.querySelectorAll('.faq-item h3');
-        faqItems.forEach(item => {
-            item.addEventListener('click', () => {
-                const answer = item.nextElementSibling;
-                answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
-            });
-        });
+        if (e.target === this) closeModal();
     });
 </script>
 </body>
